@@ -1,5 +1,6 @@
 # 🍲 MyMeal — « Qu'est-ce qu'on mange ? »
 
+
 Application mobile (PWA) qui répond à la seule vraie question de la semaine.
 Roulette russe de repas **healthy**, calibrée marocain : poke bowls, tacos maison,
 tagines, et tout ce qui se fait à l'**airfryer**, au **four** ou à la **poêle**.
