@@ -1,0 +1,20 @@
+{
+  "name": "MyMeal — Qu'est-ce qu'on mange ?",
+  "short_name": "MyMeal",
+  "description": "Roulette de repas healthy marocaine : calories, cuisson airfryer / four / poêle, plafond calorique par personne.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F0",
+  "theme_color": "#B85C33",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["food", "health", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

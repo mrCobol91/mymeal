@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fond: #FBF7F0;
+  --carte: #FFFFFF;
+  --bord: #EADFCD;
+  --texte: #2A231C;
+  --doux: #7A6A58;
+  --accent: #B85C33;
+  --accent-doux: #F6E7DE;
+  --vert: #2E8B7A;
+  --rouge: #C0392B;
+  --ombre: 0 1px 2px rgba(42, 35, 28, .05), 0 8px 24px -12px rgba(42, 35, 28, .18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fond: #17130F;
+    --carte: #221C16;
+    --bord: #3A302690;
+    --texte: #F2EAE0;
+    --doux: #A99680;
+    --accent: #E0855B;
+    --accent-doux: #3A251A;
+    --vert: #4FB8A3;
+    --rouge: #E57363;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+  }
+}
+
+:root[data-theme='dark'] {
+  --fond: #17130F;
+  --carte: #221C16;
+  --bord: #3A302690;
+  --texte: #F2EAE0;
+  --doux: #A99680;
+  --accent: #E0855B;
+  --accent-doux: #3A251A;
+  --vert: #4FB8A3;
+  --rouge: #E57363;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background: var(--fond);
+  color: var(--texte);
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Motif zellige discret en fond d'écran */
+.motif::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 42%),
+    radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--vert) 8%, transparent), transparent 38%);
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 20px;
+  box-shadow: var(--ombre);
+}
+
+.puce {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .28rem .6rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  border: 1px solid var(--bord);
+  background: color-mix(in srgb, var(--carte) 70%, var(--fond));
+  color: var(--doux);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  border-radius: 14px;
+  font-weight: 650;
+  padding: .72rem 1.05rem;
+  border: 1px solid transparent;
+  transition: transform .12s ease, opacity .12s ease, background .12s ease;
+  font-size: .95rem;
+}
+.btn:active { transform: scale(.97); }
+.btn-primaire { background: var(--accent); color: #fff; }
+.btn-fantome { background: transparent; border-color: var(--bord); color: var(--texte); }
+.btn-doux { background: var(--accent-doux); color: var(--accent); }
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--bord));
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 26px; width: 26px;
+  margin-top: -9.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--carte);
+  box-shadow: 0 2px 8px rgba(0,0,0,.22);
+}
+input[type='range']::-moz-range-track {
+  height: 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--bord));
+}
+input[type='range']::-moz-range-thumb {
+  height: 22px; width: 22px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--carte);
+}
+
+.sans-barre::-webkit-scrollbar { display: none; }
+.sans-barre { scrollbar-width: none; }
+
+@keyframes tournoie {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-1200px); }
+}
+.reel-anim { animation: tournoie 620ms cubic-bezier(.33, .1, .25, 1) infinite; }
+
+@keyframes entree {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+.entree { animation: entree 320ms cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-anim, .entree { animation: none !important; }
+}

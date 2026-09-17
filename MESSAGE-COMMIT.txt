@@ -1,0 +1,9 @@
+MyMeal — roulette de repas healthy marocaine
+
+App PWA Next.js 15 : roulette de plats respectant un plafond calorique,
+base de 68 aliments (kcal, macros, cuisson airfryer/four/poêle),
+23 plats signature (poke, tacos maison, tagines), journal à 2 profils,
+Neon Postgres avec repli localStorage.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01B3WaS7QoY5bsYxun5V9VPc
